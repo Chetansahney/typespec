@@ -2248,6 +2248,18 @@ enum Foo {
     });
   });
 
+  it("keeps backticks around an empty enum member name", async () => {
+    await assertFormat({
+      code: `enum Foo { \`\`, a }`,
+      expected: `
+enum Foo {
+  \`\`,
+  a,
+}
+`,
+    });
+  });
+
   it("does not escape modifier keywords used as enum member names", async () => {
     await assertFormat({
       code: `

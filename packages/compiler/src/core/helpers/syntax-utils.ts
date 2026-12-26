@@ -12,6 +12,7 @@ import { SyntaxKind } from "../types.js";
  * ```ts
  * printIdentifier("foo") // foo
  * printIdentifier("foo bar") // `foo bar`
+ * printIdentifier("") // ``
  * ```
  */
 export function printIdentifier(
@@ -37,7 +38,7 @@ export function printMemberExpressionPath(base: string, selector: "." | "::", id
 
 function needBacktick(sv: string, context: "allow-reserved" | "disallow-reserved"): boolean {
   if (sv.length === 0) {
-    return false;
+    return true;
   }
   if (context === "allow-reserved") {
     if (ReservedKeywords.has(sv)) {

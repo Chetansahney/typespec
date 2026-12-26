@@ -10,6 +10,7 @@ it.each([
   ["9test", "`9test`"],
   ["foo bar", "`foo bar`"],
   ["foo\nbar", "`foo\\nbar`"],
+  ["", "``"],
 ])("%s -> %s", (a, b) => {
   expect(printIdentifier(a)).toEqual(b);
 });
